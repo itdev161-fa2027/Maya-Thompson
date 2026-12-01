@@ -13,6 +13,17 @@ const UserSchema = new mongoose.Schema({
     password: {
         type: String,
         required: true
+    },
+    bio: {
+        type: String,
+        trim: true,
+        required: false,
+        maxLength: 500
+    },
+    avatarURL: {
+        type: String,
+        trim: true,
+        required: false
     }
 });
 

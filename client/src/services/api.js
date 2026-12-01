@@ -110,3 +110,5 @@ export const deletePost = async (id) => {
         console.error ('Error deleting post:', error);
     }
 };
+
+//Get a profile

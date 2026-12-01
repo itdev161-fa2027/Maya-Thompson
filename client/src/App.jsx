@@ -38,6 +38,8 @@ function App(){
                 <EditPost/>
               </ProtectedRoute>}
             />
+
+            {/*Route for profile page */}
           </Routes>
         </div>
       </Router>
