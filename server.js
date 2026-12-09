@@ -350,10 +350,7 @@ app.get('/api/users/:id', async (req, res) => {
         if (profile.id.toString() !== req.user.id){
             return res.status(403).json({msg: 'User not authorized'});
         }
-        //400 (Bad Request) seems apropriate for a user validation violation
-        // if (bio.length > 500){
-        //     return res.status(400).json({msg:'Bio is over max character length of 500'});
-        // }
+
         profile.bio = bio;
         profile.avatarURL = avatarURL;
 

@@ -1,0 +1,7 @@
+.user-avatar {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border-style: solid;
+    border-width: .3rem;
+}
