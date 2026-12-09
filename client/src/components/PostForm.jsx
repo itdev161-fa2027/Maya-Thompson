@@ -84,7 +84,7 @@ const PostForm = ({ mode, intialData, onSubmit, onCancel, loading}) => {
                     className={errors.body ? 'input-error' : ''}
                     disabled={loading}
                     />
-                    {errors.title && <span className="field-error">
+                    {errors.body && <span className="field-error">
                         {errors.body}
                         </span>}
                 </div>

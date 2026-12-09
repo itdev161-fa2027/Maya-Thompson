@@ -164,6 +164,8 @@ app.post('/api/auth', [
 );
 
 // Get all posts
+
+//Add the ability to filter by user 
 app.get('/api/posts', async (req, res) => {
     try {
         const posts = await Post.find()
@@ -299,6 +301,73 @@ app.delete('/api/posts/:id', auth, async (req, res) => {
             res.status(500).send ('Server error');
     }
 });
+
+//GET a user's profile
+//For some reason in Postman, avatarURL is first and bio is second
+app.get('/api/users/:id', async (req, res) => {
+    try{
+        //look for user by passing in the user id
+        //.select('-password') prevents the user's password from appearing in the search
+        const profile = await User.findById(req.params.id).select('-password');
+
+        if (!profile){
+            return res.status(404).json({msg: 'User not found'});
+        }
+        res.json(profile);
+    }catch (error){
+        console.error(error.message);
+        if (error.kind === 'ObjectId') {
+            return res.status(404).json({msg: 'User not found'});
+        }
+        res.status(500).send('Server error')
+    }
+    //if there are no posts from that user that should be handled elsewhere likely in the jsx
+});
+
+//PUT, update user's profile (protected)
+ app.put('/api/users/:id', 
+    [
+        auth,
+        check('bio', 'Bio is over max character length of 500').isLength({max: 500}),
+        check('avatarURL', 'Please include a valid URL').isURL()
+    ],
+    async (req, res) => {
+        //If the check fails, it returns the error with the offender and a msg
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            return res.status(400).json({errors: errors.array()});
+         }
+    try {
+        const {bio, avatarURL} = req.body;
+
+        const profile = await User.findById(req.params.id).select('-password');
+
+        if (!profile){
+            return res.status(404).json({msg: 'User not found'});
+        }
+
+        //check if user is the owner of the profile by id
+        if (profile.id.toString() !== req.user.id){
+            return res.status(403).json({msg: 'User not authorized'});
+        }
+
+        profile.bio = bio;
+        profile.avatarURL = avatarURL;
+
+        
+        await profile.save();
+        
+        res.json(profile);
+    }catch (error) {
+        console.error(error.message);
+        if (error.kind === 'ObjectId') {
+            
+            return res.status(404).json({msg: 'User not found'});
+        }
+        res.status(500).send('Server error');
+    }
+
+ });
 
 //Connection listener
 app.listen(3000, () => console.log ('Express server running on port 3000'));

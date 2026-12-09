@@ -8,7 +8,11 @@ import RegisterPage from './pages/RegisterPage';
 import LoginPage from './pages/LoginPage';
 import CreatePost from './pages/CreatePost';
 import EditPost from './pages/EditPost';
+import UserProfile from './pages/UserProfile';
+import EditProfile from './pages/EditProfile';
 import './App.css';
+
+
 
 
 function App(){
@@ -38,6 +42,19 @@ function App(){
                 <EditPost/>
               </ProtectedRoute>}
             />
+
+            <Route
+              path = "/users/:id"
+              element={<UserProfile/>}
+            />
+            <Route
+            path = "/users/:id/edit"
+            element=
+            {<ProtectedRoute>
+              <EditProfile/>
+            </ProtectedRoute>
+            }/>
+
           </Routes>
         </div>
       </Router>

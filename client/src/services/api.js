@@ -108,5 +108,28 @@ export const deletePost = async (id) => {
         const response = await api.delete(`/posts/${id}`);
     } catch (error) {
         console.error ('Error deleting post:', error);
+        throw error;
     }
 };
+
+//Get a profile
+export const getUserById = async (id) => {
+    try {
+        const response = await api.get(`/users/${id}`)
+        return response.data;
+    } catch (error){
+        console.error('Error fetching user profile', error);
+        throw error;
+    }
+}
+
+//Update a profile
+export const updateProfile = async (id, avatarURL, bio) => {
+    try {
+        const reponse = await api.put(`/users/${id}`, {avatarURL, bio});
+        return response.data;
+    }catch (error){
+        console.error('', error);
+        throw error;
+    }
+}

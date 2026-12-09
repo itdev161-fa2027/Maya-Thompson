@@ -1,5 +1,5 @@
 import { useState, useEffect, useContext} from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { getPostById, deletePost } from '../services/api';
 import { AuthContext } from '../context/authContext';
 import './PostDetail.css';
@@ -91,9 +91,10 @@ const PostDetail = () => {
                 <article className="post-detail">
                     <h1>{post.title}</h1>
                     <div className="post-detail-meta">
-                        <span className="post-detail-author">
+                        {/*Changed the span to a link */}
+                        <Link to={`/users/${post.user._id}`} className="post-detail-author">
                             By {post.user?.name || 'Unknown'}
-                        </span>
+                        </Link>
                         <span className="post-detail-date">
                             {formatDate(post.createDate)}
                         </span>

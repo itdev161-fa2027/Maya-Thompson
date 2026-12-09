@@ -30,3 +30,19 @@ I'm a bit worried about attempting to implement what we've learned in these acti
 ## AI Usage
 
 Tools: None.
+
+## Milestone 2: Progress
+
+Task status:
+
+1. [Back-End Editing] - [In Progress]
+2. [Front-End Editing] - [In Progress]
+
+What works now: [Update UserSchema and server.js, the UserSchema now supports the avatarURL and bio while server.js allows to get a profile by id and updating of a profile if the user owns that profile. Update Profile Page, this update is a bit more sporatic due to me forgetting to commit things seperately but the UserProfile page is what every instance of an author's name links to and it has css. EditProfile also exists but is a placeholder for the most part.]
+Changes to the plan: [None]
+Problems: [Issues that I've run into really have mostly been just attempting to adapt existing code to work with the User model compared to the Post model. ]
+Remaining work: [I still need to finish the EditProfile page and make the route protected so that only the only can edit that, I also need to add the search posts by user, besides that I also need to finish the css]
+
+## AI Usage
+[N/A]
+
