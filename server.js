@@ -303,7 +303,6 @@ app.delete('/api/posts/:id', auth, async (req, res) => {
 });
 
 //GET a user's profile
-//For some reason in Postman, avatarURL is first and bio is second
 app.get('/api/users/:id', async (req, res) => {
     try{
         //look for user by passing in the user id
@@ -321,7 +320,6 @@ app.get('/api/users/:id', async (req, res) => {
         }
         res.status(500).send('Server error')
     }
-    //if there are no posts from that user that should be handled elsewhere likely in the jsx
 });
 
 //PUT, update user's profile (protected)

@@ -124,9 +124,9 @@ export const getUserById = async (id) => {
 }
 
 //Update a profile
-export const updateProfile = async (id, avatarURL, bio) => {
+export const updateProfile = async (id, bio, avatarURL) => {
     try {
-        const reponse = await api.put(`/users/${id}`, {avatarURL, bio});
+        const response = await api.put(`/users/${id}`, {avatarURL, bio});
         return response.data;
     }catch (error){
         console.error('', error);

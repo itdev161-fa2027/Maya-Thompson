@@ -2,9 +2,6 @@ import { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import Avatar from '../components/Avatar';
 import { getUserById } from '../services/api';
-//Edit user will also go up here as well as auth for 
-//making sure only the owner can edit the post
-
 import './UserProfile.css';
 import { AuthContext } from '../context/authContext';
 
@@ -57,7 +54,10 @@ const UserProfile = () => {
     }
 
     //Checks if the id of the profile is equal to the id of the current user
-    const canModify = profile._id === user.id;
+    const canModify = user && profile && profile._id === user.id;
+
+    //Checks if the bio is empty
+    const emptyBio = !profile.bio;
     
 
     return(
@@ -81,18 +81,17 @@ const UserProfile = () => {
                     </h1>
                 </div>
                 <div>
-                    <Avatar key={user._id} user = {profile}/>
+                    <Avatar key={profile._id} user = {profile}/>
                 </div>
                 <div className='user-bio'>
-                    {profile.bio.split('\n').map((paragraph, index) =>
+                    {/*If bio is empty, this won't appear*/}
+                    {!emptyBio && (profile.bio.split('\n').map((paragraph, index) =>
                     (<p key={index}>
                         {paragraph}
-                    </p>))}
+                    </p>)))}
                     
                 </div>
             </div>
-
-            {/*This is where the user's PostCards will go*/}
         </div>
     )
 }
