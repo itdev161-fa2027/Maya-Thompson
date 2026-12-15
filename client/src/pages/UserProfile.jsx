@@ -47,22 +47,23 @@ const UserProfile = () => {
 
     if (error){
         return (
-            <div>
+            <div className='container error'>
                 <p>{error}</p>
-                <button onClick={() => navigate('/')}>{'\u2190'} Back to Home</button>
+                <button onClick={() => navigate('/')} className='back-button'>
+                    {'\u2190'} Back to Home
+                    </button>
             </div>
         );
     }
 
     if(!profile) {
-        return <div> User not found. </div>
+        return <div className='container error'>User not found.</div>
     }
 
     //Checks if the id of the profile is equal to the id of the current user
     const canModify = user && profile && profile._id === user?.id;
 
     
-
     return(
         <div>
             <div className='top-section'>
@@ -94,28 +95,33 @@ const UserProfile = () => {
                     
                 </div>
             </div>
-            {posts.length === 0 ? (
-                <div className="no-posts">  
-                    <div>                 
-                        <p>No posts yet. Check back later!</p>
-                    </div>
-                    <div>
-                        {canModify && (
-                        <Link to="/posts/create" className='create-post-button'>
-                            Create New Post
-                        </Link>)}
-                    </div>
-                </div>
-                
-            ) : (
-                <div className="posts-list">
-                    {posts.map((post) => (
-                        <PostCard key ={post._id} post={post} />
-                    ))}
-                </div> 
-            )}
-            <div>
 
+            <div className='user-posts'>
+                <h2 id='post-header'>Posts</h2>
+                <div className='container'>
+                    
+                    {posts.length === 0 ? (
+                        <div className="no-posts">  
+                            <div>                 
+                                <p>No posts yet. Check back later!</p>
+                            </div>
+                            <div>
+                                {canModify && (
+                                <Link to="/posts/create" className='create-post-button'>
+                                    Create New Post
+                                </Link>)}
+                            </div>
+                            
+                        </div>
+                        
+                    ) : (
+                        <div className="posts-list">
+                            {posts.map((post) => (
+                                <PostCard key ={post._id} post={post} />
+                            ))}
+                        </div> 
+                    )}
+                </div>
             </div>
         </div>
     )

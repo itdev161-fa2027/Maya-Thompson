@@ -34,6 +34,12 @@
 
 .post-author {
   font-weight: 600;
+  text-decoration: none;
+  color: darkblue;
+}
+
+.post-author:hover {
+  text-decoration: underline;
 }
 
 .post-preview {

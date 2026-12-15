@@ -80,7 +80,7 @@ const PostDetail = () => {
         }
 
         if(!post) {
-            return <div className="container error"> Post not found.</div>
+            return <div className="container error">Post not found.</div>
         }
 
         return (

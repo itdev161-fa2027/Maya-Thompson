@@ -45,6 +45,11 @@
   color: #61dafb;
   font-size: 1rem;
   font-weight: 500;
+  text-decoration: none;
+}
+
+.user-welcome:hover {
+  text-decoration: underline;
 }
 
 .nav-button {
