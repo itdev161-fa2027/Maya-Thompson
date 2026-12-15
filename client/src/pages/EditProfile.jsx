@@ -81,12 +81,8 @@ const EditProfile = () => {
     }
 
     return (
-        <div>
-            <div>
-                {error && (
-                    <div>
-                        {error}
-                    </div>)}
+        <div className="edit-profile-page">
+            <div className="container">
             <ProfileForm
             intialData={profile}
             onSubmit={handleSubmit}

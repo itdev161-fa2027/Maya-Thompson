@@ -22,9 +22,8 @@ const ProfileForm = ({ intialData, onSubmit, onCancel, loading}) => {
    const validateForm = () => {
     const newErrors = {};
 
-    if (bio.length < 500){
-        newErrors.body = 'bio limit reached (fix)'
-        {console.log("is this getting triggered?")}
+    if (bio.length > 500){
+        newErrors.bio = '500 character limit reached'
     }
 
     setErrors(newErrors);
@@ -34,10 +33,7 @@ const ProfileForm = ({ intialData, onSubmit, onCancel, loading}) => {
    const handleSubmit = async (e) => {
     e.preventDefault();
     
-    //not being triggered?
-    //I have something backwards here
     if(!validateForm()){
-        {console.log("is this getting triggered?")}
         return;
     }
 
@@ -46,27 +42,14 @@ const ProfileForm = ({ intialData, onSubmit, onCancel, loading}) => {
 
    
    return(
-    <div>
+    <div className="profile-form">
         <h2>Edit Profile</h2>
         <form onSubmit={handleSubmit}>
-            <div>
-                <label htmlFor="bio">Bio</label>
-                <textarea
-                    id="bio"
-                    name="bio"
-                    value={bio}
-                    onChange={onChange}
-                    placeholder="Enter a bio or leave it empty"
-                    rows='12'
-                    className={errors.bio ? 'input-error' : ''}
-                    disabled={loading}
-                />
-                {errors.bio && <span> {errors.bio} </span>}
-                {console.log(errors.bio)}
-            </div>
-
-            <div>
+            
+            <div className="form-group">
                 <label htmlFor="avatarURL">Avatar URL</label>
+                {/*Type url validates what's entered into the text box
+                so errors.avatarURL doesn't need to exist*/}
                 <input
                     type="url"
                     id="avatarURL"
@@ -74,22 +57,37 @@ const ProfileForm = ({ intialData, onSubmit, onCancel, loading}) => {
                     value={avatarURL}
                     onChange={onChange}
                     placeholder="Enter a URL address here or leave blank for a placeholder"
-                    className={errors.avatarURL ? 'input-error' : ''}
                     disabled={loading}
                 />
-                {errors.avatarURL && <span>{errors.avatarURL}</span>}
+            </div>
 
-                <div>
-                    <button type="submit" disabled={loading}>
+            <div className="form-group">
+                <label htmlFor="bio">Bio</label>
+                <textarea
+                    id="bio"
+                    name="bio"
+                    value={bio}
+                    onChange={onChange}
+                    placeholder="Enter a bio or leave it empty. The bio has a character limit of 500"
+                    rows='12'
+                    className={errors.bio ? 'input-error' : ''}
+                    disabled={loading}
+                />
+                {errors.bio && <span className="field-error"> 
+                    {errors.bio} </span>}
+            </div>
+
+            <div className="form-actions">
+                    <button type="submit" className="submit-button"disabled={loading}>
                         {loading ? 'Saving...'
                         : 'Save Changes'}
                     </button>
-                    <button type="button" onClick={onCancel}
-                    disabled={loading}>
+                    <button type="button" className="cancel-button"
+                    onClick={onCancel} disabled={loading}>
                         Cancel
                     </button>
-                </div>
             </div>
+            
         </form>
     </div>
    )

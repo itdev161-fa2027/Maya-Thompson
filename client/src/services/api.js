@@ -129,7 +129,7 @@ export const updateProfile = async (id, bio, avatarURL) => {
         const response = await api.put(`/users/${id}`, {avatarURL, bio});
         return response.data;
     }catch (error){
-        console.error('', error);
+        console.error('Error updating profile', error);
         throw error;
     }
 }
