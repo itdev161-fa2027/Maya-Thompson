@@ -49,3 +49,12 @@ and editing .container will edit every other instance of it (such as in PostDeta
     text-align: center;
     border-bottom: 5px solid #61dafb;
 }
+
+.no-posts {
+    margin-top: 0;
+}
+.no-posts p{
+    margin-bottom: 2rem;
+}
+
+
