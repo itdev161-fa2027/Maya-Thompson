@@ -164,15 +164,16 @@ app.post('/api/auth', [
 );
 
 // Get all posts
-
-//Add the ability to filter by user 
 app.get('/api/posts', async (req, res) => {
     try {
-        const posts = await Post.find()
+        //filter only finds a user's posts if the URL
+        //has the query param otherwise it gets all posts
+        const filter = req.query.user ? {user:req.query.user} :{}
+        const posts = await Post.find(filter)
         .populate('user', 'name')
         .sort({ createDate: -1});
-
-        res. json(posts);
+        
+        res.json(posts);
     }
     catch (error) {
         console.error(error.message);

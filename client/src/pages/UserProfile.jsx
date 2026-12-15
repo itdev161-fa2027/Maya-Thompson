@@ -1,7 +1,9 @@
 import { useState, useEffect, useContext } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import Avatar from '../components/Avatar';
 import { getUserById } from '../services/api';
+import { getPostsByUser } from '../services/api';
+import PostCard from '../components/PostCard';
 import './UserProfile.css';
 import { AuthContext } from '../context/authContext';
 
@@ -10,6 +12,7 @@ const UserProfile = () => {
     const navigate = useNavigate();
     const { user } = useContext(AuthContext);
     const [profile, setProfile] = useState([]);
+    const [posts, setPosts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -19,6 +22,8 @@ const UserProfile = () => {
                 setLoading(true);
                 const data = await getUserById(id);
                 setProfile(data);
+                const postData = await getPostsByUser(id);
+                setPosts(postData);
                 setError(null);
             } catch (err){
                 setError ('Failed to load user. '
@@ -54,10 +59,8 @@ const UserProfile = () => {
     }
 
     //Checks if the id of the profile is equal to the id of the current user
-    const canModify = user && profile && profile._id === user.id;
+    const canModify = user && profile && profile._id === user?.id;
 
-    //Checks if the bio is empty
-    const emptyBio = !profile.bio;
     
 
     return(
@@ -84,13 +87,35 @@ const UserProfile = () => {
                     <Avatar key={profile._id} user = {profile}/>
                 </div>
                 <div className='user-bio'>
-                    {/*If bio is empty, this won't appear*/}
-                    {!emptyBio && (profile.bio.split('\n').map((paragraph, index) =>
+                    {profile.bio?.split('\n').map((paragraph, index) =>
                     (<p key={index}>
                         {paragraph}
-                    </p>)))}
+                    </p>))}
                     
                 </div>
+            </div>
+            {posts.length === 0 ? (
+                <div className="no-posts">  
+                    <div>                 
+                        <p>No posts yet. Check back later!</p>
+                    </div>
+                    <div>
+                        {canModify && (
+                        <Link to="/posts/create" className='create-post-button'>
+                            Create New Post
+                        </Link>)}
+                    </div>
+                </div>
+                
+            ) : (
+                <div className="posts-list">
+                    {posts.map((post) => (
+                        <PostCard key ={post._id} post={post} />
+                    ))}
+                </div> 
+            )}
+            <div>
+
             </div>
         </div>
     )

@@ -133,3 +133,14 @@ export const updateProfile = async (id, bio, avatarURL) => {
         throw error;
     }
 }
+
+//Filter posts by user
+export const getPostsByUser = async (userId) => {
+    try {
+        const response = await api.get(`/posts?user=${userId}`);
+        return response.data;
+    }catch (error){
+        console.error('Error fetching user posts', error);
+        throw error;
+    }
+}
