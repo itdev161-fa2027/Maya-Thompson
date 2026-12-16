@@ -1,0 +1,4 @@
+.edit-profile-page {
+  min-height: calc(100vh - 80px);
+  padding: 2rem 0;
+}

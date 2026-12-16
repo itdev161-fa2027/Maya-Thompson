@@ -124,12 +124,23 @@ export const getUserById = async (id) => {
 }
 
 //Update a profile
-export const updateProfile = async (id, avatarURL, bio) => {
+export const updateProfile = async (id, bio, avatarURL) => {
     try {
-        const reponse = await api.put(`/users/${id}`, {avatarURL, bio});
+        const response = await api.put(`/users/${id}`, {avatarURL, bio});
         return response.data;
     }catch (error){
-        console.error('', error);
+        console.error('Error updating profile', error);
+        throw error;
+    }
+}
+
+//Filter posts by user
+export const getPostsByUser = async (userId) => {
+    try {
+        const response = await api.get(`/posts?user=${userId}`);
+        return response.data;
+    }catch (error){
+        console.error('Error fetching user posts', error);
         throw error;
     }
 }

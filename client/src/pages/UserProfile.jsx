@@ -1,10 +1,9 @@
 import { useState, useEffect, useContext } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import Avatar from '../components/Avatar';
 import { getUserById } from '../services/api';
-//Edit user will also go up here as well as auth for 
-//making sure only the owner can edit the post
-
+import { getPostsByUser } from '../services/api';
+import PostCard from '../components/PostCard';
 import './UserProfile.css';
 import { AuthContext } from '../context/authContext';
 
@@ -13,6 +12,7 @@ const UserProfile = () => {
     const navigate = useNavigate();
     const { user } = useContext(AuthContext);
     const [profile, setProfile] = useState([]);
+    const [posts, setPosts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -22,6 +22,8 @@ const UserProfile = () => {
                 setLoading(true);
                 const data = await getUserById(id);
                 setProfile(data);
+                const postData = await getPostsByUser(id);
+                setPosts(postData);
                 setError(null);
             } catch (err){
                 setError ('Failed to load user. '
@@ -45,21 +47,23 @@ const UserProfile = () => {
 
     if (error){
         return (
-            <div>
+            <div className='container error'>
                 <p>{error}</p>
-                <button onClick={() => navigate('/')}>{'\u2190'} Back to Home</button>
+                <button onClick={() => navigate('/')} className='back-button'>
+                    {'\u2190'} Back to Home
+                    </button>
             </div>
         );
     }
 
     if(!profile) {
-        return <div> User not found. </div>
+        return <div className='container error'>User not found.</div>
     }
 
     //Checks if the id of the profile is equal to the id of the current user
-    const canModify = profile._id === user.id;
-    
+    const canModify = user && profile && profile._id === user?.id;
 
+    
     return(
         <div>
             <div className='top-section'>
@@ -81,10 +85,10 @@ const UserProfile = () => {
                     </h1>
                 </div>
                 <div>
-                    <Avatar key={user._id} user = {profile}/>
+                    <Avatar key={profile._id} user = {profile}/>
                 </div>
                 <div className='user-bio'>
-                    {profile.bio.split('\n').map((paragraph, index) =>
+                    {profile.bio?.split('\n').map((paragraph, index) =>
                     (<p key={index}>
                         {paragraph}
                     </p>))}
@@ -92,7 +96,33 @@ const UserProfile = () => {
                 </div>
             </div>
 
-            {/*This is where the user's PostCards will go*/}
+            <div className='user-posts'>
+                <h2 id='post-header'>Posts</h2>
+                <div className='container'>
+                    
+                    {posts.length === 0 ? (
+                        <div className="no-posts">  
+                            <div>                 
+                                <p>No posts yet. Check back later!</p>
+                            </div>
+                            <div>
+                                {canModify && (
+                                <Link to="/posts/create" className='create-post-button'>
+                                    Create New Post
+                                </Link>)}
+                            </div>
+                            
+                        </div>
+                        
+                    ) : (
+                        <div className="posts-list">
+                            {posts.map((post) => (
+                                <PostCard key ={post._id} post={post} />
+                            ))}
+                        </div> 
+                    )}
+                </div>
+            </div>
         </div>
     )
 }

@@ -164,15 +164,16 @@ app.post('/api/auth', [
 );
 
 // Get all posts
-
-//Add the ability to filter by user 
 app.get('/api/posts', async (req, res) => {
     try {
-        const posts = await Post.find()
+        //filter only finds a user's posts if the URL
+        //has the query param otherwise it gets all posts
+        const filter = req.query.user ? {user:req.query.user} :{}
+        const posts = await Post.find(filter)
         .populate('user', 'name')
         .sort({ createDate: -1});
-
-        res. json(posts);
+        
+        res.json(posts);
     }
     catch (error) {
         console.error(error.message);
@@ -303,7 +304,6 @@ app.delete('/api/posts/:id', auth, async (req, res) => {
 });
 
 //GET a user's profile
-//For some reason in Postman, avatarURL is first and bio is second
 app.get('/api/users/:id', async (req, res) => {
     try{
         //look for user by passing in the user id
@@ -321,7 +321,6 @@ app.get('/api/users/:id', async (req, res) => {
         }
         res.status(500).send('Server error')
     }
-    //if there are no posts from that user that should be handled elsewhere likely in the jsx
 });
 
 //PUT, update user's profile (protected)

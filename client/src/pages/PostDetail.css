@@ -24,7 +24,12 @@
 
 .post-detail-author {
   font-weight: 600;
-  color: #282c34;
+  color: darkblue;
+  text-decoration: none;
+}
+
+.post-detail-author:hover {
+  text-decoration: underline;
 }
 
   .post-detail-body {

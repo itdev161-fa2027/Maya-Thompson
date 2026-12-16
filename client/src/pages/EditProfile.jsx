@@ -2,10 +2,10 @@ import { useState, useEffect, useContext } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/authContext";
 import { getUserById, updateProfile } from "../services/api";
-//I will make UserForm a component later
+import ProfileForm from "../components/ProfileForm";
 import './EditProfile.css';
 
-const EdiProfile = () => {
+const EditProfile = () => {
     const {id} = useParams();
     const {user} = useContext(AuthContext);
     const navigate = useNavigate();
@@ -21,12 +21,13 @@ const EdiProfile = () => {
                 const data = await getUserById(id);
 
                 //Verify if user owns post by comparing ids
-                if (data.user?._id !== user.id) {
+                if (data._id !== user.id) {
                     setError("You don't have permission to edit this profile.");
                     setLoading(false);
                     return;
                 }
-
+                
+                
                 setProfile(data);
                 setError(null);
                 setLoading(false);
@@ -39,20 +40,19 @@ const EdiProfile = () => {
         fetchUser();
     }, [id, user]);
 
-    //attempting to reuse handle sumbit, it should work since userProfile will call
-    //EditProfile and should use variables from there
-    const handleSubmit = async (avatarURL, bio) => {
+    
+    const handleSubmit = async (bio, avatarURL) => {
         try {
             setError(null);
             setSubmitting(true);
 
-            await updateProfile(id, avatarURL, bio);
+            await updateProfile(id, bio, avatarURL);
 
             navigate(`/users/${id}`);
         } catch (err) {
             const errorMsg = err.response?.data?.errors?.[0]?.msg ||
             err.response?.data?.msg ||
-            'Failed to update post. Please try again.';
+            'Failed to update profile. Please try again.';
             setError(errorMsg);
             setSubmitting(false);
 
@@ -69,7 +69,7 @@ const EdiProfile = () => {
         </div>
     }
 
-    if (error && !user) {
+    if (error && !profile) {
         return (
             <div className="container error">
                 <p>{error}</p>
@@ -81,12 +81,16 @@ const EdiProfile = () => {
     }
 
     return (
-        <div>
-            <div>
-                Similarly to PostForm, this will be populated with Profile form
+        <div className="edit-profile-page">
+            <div className="container">
+            <ProfileForm
+            intialData={profile}
+            onSubmit={handleSubmit}
+            onCancel={handleCancel}
+            loading={submitting}/>
             </div>
         </div>
     )
 }
 
-export default EdiProfile;
+export default EditProfile;

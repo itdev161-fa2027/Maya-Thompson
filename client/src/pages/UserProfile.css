@@ -4,9 +4,13 @@ this is because I want use profile to go the the edges of the screen
 and editing .container will edit every other instance of it (such as in PostDetail)*/
 .top-section {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    margin: 0 2rem 0 2rem;
+    max-width:  1200px;
+    margin: auto;
+    padding: 0 2rem 0 2rem;
     padding-top: 1.7rem;
+
 }
 
 .user-profile {
@@ -40,5 +44,17 @@ and editing .container will edit every other instance of it (such as in PostDeta
     
 }
 
-/*Here would be the or that would check if the bio is empty
-if it is, then the border will not appear*/
+#post-header{
+    margin-top: .5rem;
+    text-align: center;
+    border-bottom: 5px solid #61dafb;
+}
+
+.no-posts {
+    margin-top: 0;
+}
+.no-posts p{
+    margin-bottom: 2rem;
+}
+
+

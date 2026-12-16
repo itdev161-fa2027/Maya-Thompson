@@ -20,9 +20,9 @@ const Header = () => {
 {/*This is conditional code which switches when user is set or logged in*/}
                     {user ? ( 
                         <>
-                        <span className='user-welcome'>
+                        <Link to={`/users/${user.id}`} className='user-welcome'>
                             Hello, {user.name || 'User'}
-                        </span>
+                        </Link>
                         <button onClick={logout} className='nav-button'>
                             Logout
                         </button>
