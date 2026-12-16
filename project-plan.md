@@ -27,9 +27,6 @@ What I will test:
 
 I'm a bit worried about attempting to implement what we've learned in these activities over the semster into my own project. To overcome this, I will be sure to give myself time and do any further reading to assure my understand of a concept before and after adding to my project aswell as continous testing.
 
-## AI Usage
-
-Tools: None.
 
 ## Milestone 2: Progress
 
@@ -42,6 +39,17 @@ What works now: [Update UserSchema and server.js, the UserSchema now supports th
 Changes to the plan: [None]
 Problems: [Issues that I've run into really have mostly been just attempting to adapt existing code to work with the User model compared to the Post model. ]
 Remaining work: [I still need to finish the EditProfile page and make the route protected so that only the only can edit that, I also need to add the search posts by user, besides that I also need to finish the css]
+
+
+## Final: Test Results
+
+- [User can edit their own profile and the information will update else where.] - [pass]
+- [It isn't possible to edit someone else's profile.] - [pass]
+- [Profiles are visible to all.] - [pass]
+- [Editing the URL will not allow for editing of someone else's profile.] - [pass]
+
+Known issues: [The entirety of the PostCard component links to PostDetails and with the addition of the link to the author's profile a hydration error occurs, a <a> element cannot contain a nested <a>, in the console. This doesn't affect the ability to use the links but the error shows up in both the Home page and UserProfile page.]
+
 
 ## AI Usage
 [N/A]
